@@ -93,9 +93,9 @@ def decode_image(schema_name: str, ros_msg) -> np.ndarray:
 
 def main():
     ap = argparse.ArgumentParser(description="Sample frames from an MCAP at a fixed FPS.")
-    ap.add_argument("--bag", default="/home/britton/Downloads/rosbag2_2025_04_24-15_05_59_0.mcap", help="Path to .mcap file OR directory containing it")
-    ap.add_argument("--topic", default="/ves_camera/camera/image", help="Image topic to extract (see --list-topics)")
-    ap.add_argument("--fps", default="4", type=float, help="Frames/sec to save (e.g., 1.0)")
+    ap.add_argument("--bag", default="/home/britton/Downloads/6b_short/6b_short_0.mcap", help="Path to .mcap file OR directory containing it")
+    ap.add_argument("--topic", default="/ves_camera/image_drop", help="Image topic to extract (see --list-topics)")
+    ap.add_argument("--fps", default="120", type=float, help="Frames/sec to save (e.g., 1.0)")
     ap.add_argument("--out", default="frames/", help="Output directory for .png files")
     ap.add_argument("--time-source", choices=["publish", "log", "header"], default="publish",
                     help="Which timestamp to use for sampling (default: publish time)")
